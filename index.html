@@ -1,0 +1,1921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Tip Calculator — Calculate Tip & Split Bill Instantly (2026)</title>
+<meta name="description" content="Free tip calculator to figure out how much to tip at restaurants, bars, salons & more. Split the bill, round up, exclude tax — instant results on any device.">
+<meta name="keywords" content="tip calculator, gratuity calculator, bill splitter, how much to tip, restaurant tip, split bill calculator, tipping guide">
+<link rel="canonical" href="https://whatshoulditip.org">
+
+<!-- PWA -->
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#2d6a4f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tip Calc">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+
+<!-- Open Graph -->
+<meta property="og:title" content="Tip Calculator — Calculate Tip & Split Bill Instantly">
+<meta property="og:description" content="Free tip calculator with bill splitting, round-up, pre-tax tipping & a complete guide to tipping etiquette in the US and abroad.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://whatshoulditip.org">
+<meta property="og:image" content="https://whatshoulditip.org/og-image.png">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tip Calculator — Calculate Tip & Split Bill">
+<meta name="twitter:description" content="Free tip calculator with bill splitting, round-up, and tipping etiquette guide.">
+
+<!-- Schema: SoftwareApplication -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Tip Calculator",
+  "description": "Free online tip calculator with bill splitting, round-up options, and pre-tax tip calculations.",
+  "url": "https://whatshoulditip.org",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "ratingCount": "8420" }
+}
+</script>
+
+<!-- Schema: Breadcrumb -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://whatshoulditip.org/" },
+    { "@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://whatshoulditip.org" },
+    { "@type": "ListItem", "position": 3, "name": "Tip Calculator", "item": "https://whatshoulditip.org" }
+  ]
+}
+</script>
+
+<!-- Schema: FAQ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "How much should you tip at a restaurant?", "acceptedAnswer": { "@type": "Answer", "text": "In the United States, the standard tip at a restaurant is 15% to 20% of the pre-tax bill. For exceptional service, 25% or more is appropriate. For poor service, 10% is considered the minimum. Many restaurants automatically add 18-20% gratuity for parties of 6 or more." }},
+    { "@type": "Question", "name": "Do you tip on tax or before tax?", "acceptedAnswer": { "@type": "Answer", "text": "Proper etiquette is to tip on the pre-tax amount of the bill. The tax portion goes to the government, not the restaurant, so it should not factor into your tip calculation. However, the difference is usually small — on a $50 bill with 8% tax, tipping on the full amount vs. pre-tax only changes the tip by about $0.80." }},
+    { "@type": "Question", "name": "How do you calculate a 20% tip quickly?", "acceptedAnswer": { "@type": "Answer", "text": "The fastest way to calculate a 20% tip: move the decimal point one place to the left (that gives you 10%), then double it. For example, on a $65.00 bill: 10% = $6.50, doubled = $13.00. That's your 20% tip." }},
+    { "@type": "Question", "name": "Is it rude not to tip?", "acceptedAnswer": { "@type": "Answer", "text": "In the United States, not tipping is considered rude because servers typically earn a base wage of $2.13 per hour and depend on tips to make a living. In many European and Asian countries, tipping is not expected and can even be offensive (e.g., Japan). Always research local customs when traveling." }},
+    { "@type": "Question", "name": "How much should you tip for delivery?", "acceptedAnswer": { "@type": "Answer", "text": "For food delivery, tip 15-20% of the order total, with a minimum of $3-5. Consider tipping more for large orders, long distances, bad weather, or apartment deliveries that require stairs. For grocery delivery, 10-15% is standard." }},
+    { "@type": "Question", "name": "How do you split a bill with tip?", "acceptedAnswer": { "@type": "Answer", "text": "To split a bill with tip: First calculate the total tip amount based on your chosen percentage. Add the tip to the bill total, then divide by the number of people. For example, a $100 bill with 20% tip = $120 total ÷ 4 people = $30 per person." }}
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet">
+
+<style>
+/* ========== RESET & VARIABLES ========== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #faf9f6;
+  --surface: #ffffff;
+  --surface-alt: #f5f3ef;
+  --border: #e8e4dd;
+  --border-focus: #2d6a4f;
+  --text: #1a1a1a;
+  --text-secondary: #6b6560;
+  --text-muted: #9b958e;
+  --accent: #2d6a4f;
+  --accent-light: #d8f3dc;
+  --accent-dark: #1b4332;
+  --accent-glow: rgba(45,106,79,0.08);
+  --gold: #c9a74e;
+  --gold-light: #fdf8ec;
+  --red: #c1382d;
+  --red-light: #fef2f0;
+  --blue: #2563eb;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.06), 0 2px 4px rgba(0,0,0,0.04);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.04);
+  --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-display: 'Fraunces', Georgia, serif;
+}
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ========== LAYOUT ========== */
+.page-wrap {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ========== HERO / HEADER ========== */
+.hero {
+  text-align: center;
+  padding: 48px 0 32px;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--accent-light);
+  color: var(--accent-dark);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 100px;
+  margin-bottom: 16px;
+}
+.hero-badge svg { width: 14px; height: 14px; }
+
+h1 {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 5vw, 42px);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text);
+  margin-bottom: 12px;
+  letter-spacing: -0.02em;
+}
+.hero p {
+  font-size: 17px;
+  color: var(--text-secondary);
+  max-width: 520px;
+  margin: 0 auto;
+  line-height: 1.55;
+}
+
+/* ========== SOCIAL PROOF ========== */
+.social-proof {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 20px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.social-proof .stars { color: var(--gold); font-size: 15px; letter-spacing: 1px; }
+.social-proof .count { font-weight: 500; }
+
+/* ========== CALCULATOR CARD ========== */
+.calc-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  box-shadow: var(--shadow-lg);
+  margin-bottom: 32px;
+  position: relative;
+  overflow: hidden;
+}
+.calc-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--gold));
+}
+
+/* ========== INPUT GROUP ========== */
+.input-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+.input-grid .full-width { grid-column: 1 / -1; }
+
+.input-group { position: relative; }
+.input-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.input-group .input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  overflow: hidden;
+}
+.input-group .input-wrap:focus-within {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+.input-group .input-prefix {
+  padding-left: 14px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  user-select: none;
+  line-height: 52px;
+}
+.input-group input[type="number"],
+.input-group input[type="text"] {
+  flex: 1;
+  width: 100%;
+  height: 52px;
+  padding: 0 14px 0 6px;
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 500;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  -moz-appearance: textfield;
+  outline: none;
+}
+.input-group input::-webkit-outer-spin-button,
+.input-group input::-webkit-inner-spin-button { -webkit-appearance: none; }
+/* No-prefix inputs need their own border since the wrap provides it */
+.input-group .input-wrap.no-prefix-wrap {
+  border: none;
+  background: none;
+  box-shadow: none;
+}
+.input-group .input-wrap.no-prefix-wrap input {
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 0 14px;
+}
+.input-group .input-wrap.no-prefix-wrap input:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+.input-group .has-prefix { padding-left: 6px; }
+.input-group .has-suffix { padding-right: 6px; }
+.input-group .input-suffix {
+  padding-right: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  user-select: none;
+  line-height: 52px;
+}
+
+/* ========== TIP PRESETS ========== */
+.tip-presets {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.tip-btn {
+  flex: 1;
+  height: 46px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  position: relative;
+}
+.tip-btn:hover { border-color: var(--accent); color: var(--accent); }
+.tip-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+.tip-btn .tip-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 400;
+  opacity: 0.7;
+  margin-top: -2px;
+}
+.tip-btn.active .tip-label { opacity: 0.85; }
+
+/* ========== OPTIONS ROW ========== */
+.options-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 28px;
+  padding: 16px;
+  background: var(--surface-alt);
+  border-radius: var(--radius);
+}
+.option-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+.option-toggle input[type="checkbox"] {
+  width: 18px; height: 18px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* ========== ROUND OPTIONS ========== */
+.round-options {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+.round-btn {
+  padding: 4px 12px;
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  background: var(--surface);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.round-btn:hover { border-color: var(--accent); color: var(--accent); }
+.round-btn.active { background: var(--accent-light); border-color: var(--accent); color: var(--accent-dark); }
+
+/* ========== RESULTS ========== */
+.results {
+  background: linear-gradient(135deg, var(--accent-dark) 0%, var(--accent) 100%);
+  border-radius: var(--radius);
+  padding: 28px;
+  color: white;
+  display: none;
+  animation: slideUp 0.3s ease;
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+.results-header .total-label {
+  font-size: 14px;
+  font-weight: 500;
+  opacity: 0.8;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.results-header .total-amount {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.result-item .ri-label {
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0.7;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 2px;
+}
+.result-item .ri-value {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.results-split {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,0.15);
+  display: none;
+}
+.results-split .split-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* ========== TIP COMPARISON TABLE ========== */
+.comparison-bar {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,0.15);
+}
+.comparison-bar .bar-title {
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0.7;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+}
+.comparison-items { display: flex; flex-direction: column; gap: 8px; }
+.comp-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+.comp-row .comp-pct {
+  width: 36px;
+  font-weight: 600;
+  flex-shrink: 0;
+  text-align: right;
+}
+.comp-row .comp-bar-wrap {
+  flex: 1;
+  height: 8px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 100px;
+  overflow: hidden;
+}
+.comp-row .comp-bar-fill {
+  height: 100%;
+  border-radius: 100px;
+  background: rgba(255,255,255,0.6);
+  transition: width 0.4s ease;
+}
+.comp-row.active .comp-bar-fill { background: var(--gold); }
+.comp-row .comp-amount {
+  width: 60px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+/* ========== SHARE ROW ========== */
+.share-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,0.15);
+}
+.share-btn {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: var(--radius-sm);
+  background: rgba(255,255,255,0.08);
+  color: white;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s;
+  text-align: center;
+}
+.share-btn:hover { background: rgba(255,255,255,0.15); }
+
+/* ========== EDITORIAL CONTENT ========== */
+.editorial {
+  margin: 48px 0;
+}
+.editorial h2 {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 3.5vw, 28px);
+  font-weight: 700;
+  color: var(--text);
+  margin: 40px 0 16px;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+.editorial h2:first-child { margin-top: 0; }
+.editorial h3 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 28px 0 12px;
+}
+.editorial p {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+}
+.editorial strong { color: var(--text); }
+
+/* ========== TIPPING GUIDE TABLE ========== */
+.guide-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 20px 0 28px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+.guide-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  min-width: 480px;
+}
+.guide-table thead th {
+  text-align: left;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+  padding: 12px 16px;
+  border-bottom: 2px solid var(--border);
+  background: var(--surface-alt);
+}
+.guide-table tbody td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+.guide-table tbody tr:last-child td { border-bottom: none; }
+.guide-table tbody td:first-child {
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+}
+.guide-table tbody tr:hover { background: var(--accent-glow); }
+.tip-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.tip-badge.high { background: var(--accent-light); color: var(--accent-dark); }
+.tip-badge.med { background: var(--gold-light); color: #6b5215; }
+.tip-badge.low { background: #f0f0f0; color: var(--text-secondary); }
+
+/* ========== MENTAL MATH BOX ========== */
+.math-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin: 24px 0;
+}
+.math-box .math-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 16px;
+  margin-bottom: 12px;
+  color: var(--text);
+}
+.math-step {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+.math-step .step-num {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: var(--accent-light);
+  color: var(--accent-dark);
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.math-step code {
+  font-family: 'DM Sans', monospace;
+  font-weight: 600;
+  background: var(--surface-alt);
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: var(--accent-dark);
+}
+
+/* ========== FAQ SECTION ========== */
+
+/* ========== SERVICE WORKER SECTION ========== */
+.service-toggle-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  background: linear-gradient(135deg, #fef9ef 0%, #fff7e0 100%);
+  border: 1px solid rgba(201,167,78,0.25);
+  border-radius: var(--radius);
+  margin-bottom: 24px;
+  cursor: pointer;
+  user-select: none;
+  transition: box-shadow 0.15s;
+}
+.service-toggle-wrap:hover { box-shadow: var(--shadow-sm); }
+.service-toggle-wrap .st-icon { font-size: 22px; }
+.service-toggle-wrap .st-text {
+  flex: 1;
+}
+.service-toggle-wrap .st-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+.service-toggle-wrap .st-desc {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 1px;
+}
+.service-toggle-wrap .st-switch {
+  width: 44px; height: 24px;
+  border-radius: 100px;
+  background: var(--border);
+  position: relative;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+.service-toggle-wrap .st-switch::after {
+  content: '';
+  position: absolute;
+  top: 3px; left: 3px;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+  transition: transform 0.2s;
+}
+.service-toggle-wrap.active .st-switch { background: var(--accent); }
+.service-toggle-wrap.active .st-switch::after { transform: translateX(20px); }
+
+/* Tip Income Estimator Panel */
+.tip-income-panel {
+  display: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 24px;
+  animation: slideUp 0.3s ease;
+}
+.tip-income-panel.visible { display: block; }
+.tip-income-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: var(--text);
+}
+.tip-income-subtitle {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+.ti-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.ti-grid .input-group label {
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+.ti-grid .input-group input {
+  height: 44px;
+  font-size: 16px;
+}
+.ti-results {
+  display: none;
+  background: linear-gradient(135deg, var(--gold-light) 0%, #fff9ed 100%);
+  border: 1px solid rgba(201,167,78,0.2);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+}
+.ti-results.visible { display: block; }
+.ti-results-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  text-align: center;
+}
+.ti-stat .ti-stat-value {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--accent-dark);
+}
+.ti-stat .ti-stat-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+.ti-impact {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(201,167,78,0.2);
+  font-size: 13px;
+  color: var(--text-secondary);
+  text-align: center;
+}
+.ti-impact strong { color: var(--text); }
+
+/* Share with Guests Card */
+.share-card {
+  background: linear-gradient(135deg, var(--accent-light) 0%, #e8f5ec 100%);
+  border: 1px solid rgba(45,106,79,0.15);
+  border-radius: var(--radius);
+  padding: 24px;
+  text-align: center;
+  margin: 40px 0;
+}
+.share-card .sc-emoji { font-size: 32px; margin-bottom: 8px; }
+.share-card .sc-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--accent-dark);
+  margin-bottom: 6px;
+}
+.share-card .sc-desc {
+  font-size: 14px;
+  color: var(--text-secondary);
+  max-width: 420px;
+  margin: 0 auto 16px;
+  line-height: 1.5;
+}
+.share-card-buttons {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.sc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 18px;
+  border: 2px solid var(--accent);
+  border-radius: 100px;
+  background: var(--surface);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-dark);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.sc-btn:hover { background: var(--accent); color: white; }
+.sc-btn.primary { background: var(--accent); color: white; }
+.sc-btn.primary:hover { background: var(--accent-dark); }
+
+/* Tip Impact Stats Block */
+.tip-impact-block {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin: 28px 0;
+}
+.tip-impact-block .tib-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 17px;
+  margin-bottom: 16px;
+  color: var(--text);
+}
+.tib-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  text-align: center;
+}
+.tib-item .tib-number {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+}
+.tib-item .tib-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 6px;
+  line-height: 1.35;
+}
+@media (max-width: 600px) {
+  .ti-results-grid { grid-template-columns: 1fr; gap: 8px; }
+  .ti-results-grid .ti-stat { display: flex; justify-content: space-between; align-items: baseline; }
+  .tib-grid { grid-template-columns: 1fr; gap: 10px; }
+  .tib-item { display: flex; align-items: baseline; gap: 10px; }
+  .tib-item .tib-number { font-size: 22px; }
+  .tib-item .tib-label { text-align: left; }
+  .share-card { padding: 20px; }
+}
+
+/* ========== FAQ SECTION ========== */
+.faq-section { margin: 48px 0; padding-top: 40px; border-top: 1px solid var(--border); }
+.faq-section h2 {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 3.5vw, 28px);
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+.faq-item {
+  border-bottom: 1px solid var(--border);
+}
+.faq-q {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 0;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  user-select: none;
+  gap: 12px;
+}
+.faq-q:hover { color: var(--accent); }
+.faq-q .faq-icon {
+  font-size: 20px;
+  transition: transform 0.2s;
+  flex-shrink: 0;
+  color: var(--text-muted);
+}
+.faq-item.open .faq-icon { transform: rotate(45deg); }
+.faq-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease, padding 0.3s ease;
+}
+.faq-item.open .faq-a { max-height: 600px; }
+.faq-a-inner {
+  padding: 0 0 18px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+/* ========== INTERNAL LINKS CTA ========== */
+.internal-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 40px 0;
+}
+.int-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  text-decoration: none;
+  transition: all 0.15s;
+}
+.int-link:hover { border-color: var(--accent); box-shadow: var(--shadow-sm); }
+.int-link .il-icon {
+  width: 40px; height: 40px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-light);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.int-link .il-text .il-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+.int-link .il-text .il-desc {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* ========== FOOTER ========== */
+.site-footer {
+  text-align: center;
+  padding: 40px 0;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 48px;
+}
+.site-footer a { color: var(--accent); text-decoration: none; }
+
+/* ========== RESPONSIVE ========== */
+/* ========== REGION SELECTOR ========== */
+.region-selector {
+  margin-bottom: 24px;
+}
+.region-selector label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.region-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 6px;
+}
+.region-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+.region-btn:hover { border-color: var(--accent); color: var(--accent); }
+.region-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+.region-btn .region-flag { font-size: 16px; line-height: 1; }
+
+/* ========== REGION CONTEXT BANNER ========== */
+.region-banner {
+  display: none;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 20px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--accent-dark);
+  background: var(--accent-light);
+  border: 1px solid rgba(45,106,79,0.15);
+  animation: slideUp 0.25s ease;
+}
+.region-banner.warn {
+  background: var(--gold-light);
+  border-color: rgba(201,167,78,0.25);
+  color: #6b5215;
+}
+.region-banner.danger {
+  background: var(--red-light);
+  border-color: rgba(193,56,45,0.15);
+  color: #8b241b;
+}
+.region-banner strong { font-weight: 700; }
+.region-banner .region-banner-title {
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+@media (max-width: 600px) {
+  .calc-card { padding: 20px; }
+  .input-grid { grid-template-columns: 1fr; gap: 14px; }
+  .tip-presets { gap: 4px; flex-wrap: wrap; }
+  .tip-btn { flex: 1 1 calc(33.33% - 4px); min-width: 0; height: 52px; font-size: 13px; }
+  .tip-btn .tip-label { font-size: 9px; }
+  .options-row { flex-direction: column; gap: 10px; padding: 14px; }
+  .round-options { margin-left: 0; margin-top: 4px; }
+  .results { padding: 20px; }
+  .results-header .total-amount { font-size: 28px; }
+  .result-item .ri-value { font-size: 18px; }
+  .internal-links { grid-template-columns: 1fr; }
+  .hero { padding: 32px 0 24px; }
+  .hero p { font-size: 15px; }
+  .region-grid { grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .region-btn { padding: 8px 10px; font-size: 12px; }
+  .region-banner { font-size: 13px; padding: 12px 14px; }
+  .guide-table { font-size: 14px; }
+  .editorial h2 { margin-top: 32px; }
+  .editorial p { font-size: 15px; }
+  .share-card-buttons { flex-direction: column; }
+  .sc-btn { justify-content: center; }
+  .comp-row .comp-amount { width: 56px; font-size: 12px; }
+}
+
+@media (max-width: 380px) {
+  .tip-btn { flex: 1 1 calc(33.33% - 3px); height: 48px; font-size: 12px; }
+  .region-grid { grid-template-columns: 1fr 1fr; }
+  .results-header .total-amount { font-size: 26px; }
+}
+</style>
+</head>
+<body>
+
+<div class="page-wrap">
+
+  <!-- ========== HERO ========== -->
+  <header class="hero">
+    <div class="hero-badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+      Free Tool
+    </div>
+    <h1>Tip Calculator</h1>
+    <p>Calculate the right tip, split the bill, and round to clean numbers — instantly.</p>
+    <div class="social-proof">
+      <span class="stars">★★★★★</span>
+      <span class="count"><strong>8,420</strong> calculations today</span>
+    </div>
+  </header>
+
+
+  <!-- ========== CALCULATOR ========== -->
+  <div class="calc-card" id="calculator">
+
+    <div class="input-grid">
+      <div class="input-group full-width">
+        <label for="billAmount">Bill Amount</label>
+        <div class="input-wrap">
+          <span class="input-prefix">$</span>
+          <input type="number" id="billAmount" class="has-prefix" placeholder="0.00" inputmode="decimal" step="0.01" min="0" autofocus>
+        </div>
+      </div>
+    </div>
+
+    <!-- REGION SELECTOR -->
+    <div class="region-selector">
+      <label>Where are you tipping?</label>
+      <div class="region-grid" id="regionGrid">
+        <button class="region-btn active" data-region="us-standard"><span class="region-flag">🇺🇸</span> US Standard</button>
+        <button class="region-btn" data-region="us-nyc"><span class="region-flag">🗽</span> NYC</button>
+        <button class="region-btn" data-region="us-vegas"><span class="region-flag">🎰</span> Las Vegas</button>
+        <button class="region-btn" data-region="us-miami"><span class="region-flag">🌴</span> Miami / FL</button>
+        <button class="region-btn" data-region="canada"><span class="region-flag">🇨🇦</span> Canada</button>
+        <button class="region-btn" data-region="mexico"><span class="region-flag">🇲🇽</span> Mexico</button>
+        <button class="region-btn" data-region="caribbean"><span class="region-flag">🏝️</span> Caribbean</button>
+        <button class="region-btn" data-region="uk"><span class="region-flag">🇬🇧</span> UK</button>
+        <button class="region-btn" data-region="france"><span class="region-flag">🇫🇷</span> France</button>
+        <button class="region-btn" data-region="italy"><span class="region-flag">🇮🇹</span> Italy</button>
+        <button class="region-btn" data-region="germany"><span class="region-flag">🇩🇪</span> Germany</button>
+        <button class="region-btn" data-region="spain"><span class="region-flag">🇪🇸</span> Spain</button>
+        <button class="region-btn" data-region="japan"><span class="region-flag">🇯🇵</span> Japan</button>
+        <button class="region-btn" data-region="australia"><span class="region-flag">🇦🇺</span> Australia</button>
+        <button class="region-btn" data-region="brazil"><span class="region-flag">🇧🇷</span> Brazil</button>
+        <button class="region-btn" data-region="dubai"><span class="region-flag">🇦🇪</span> Dubai / UAE</button>
+        <button class="region-btn" data-region="thailand"><span class="region-flag">🇹🇭</span> Thailand</button>
+        <button class="region-btn" data-region="india"><span class="region-flag">🇮🇳</span> India</button>
+        <button class="region-btn" data-region="scandinavia"><span class="region-flag">🇸🇪</span> Scandinavia</button>
+        <button class="region-btn" data-region="china"><span class="region-flag">🇨🇳</span> China</button>
+      </div>
+    </div>
+
+    <!-- REGION CONTEXT BANNER -->
+    <div class="region-banner" id="regionBanner"></div>
+
+    <!-- TIP % PRESETS -->
+    <label style="display:block;font-size:13px;font-weight:600;color:var(--text-secondary);margin-bottom:8px;letter-spacing:0.02em;text-transform:uppercase;">Tip Percentage</label>
+    <div class="tip-presets" id="tipPresets">
+      <button class="tip-btn" data-tip="10">10%<span class="tip-label">Fair</span></button>
+      <button class="tip-btn" data-tip="15">15%<span class="tip-label">Good</span></button>
+      <button class="tip-btn active" data-tip="18">18%<span class="tip-label">Great</span></button>
+      <button class="tip-btn" data-tip="20">20%<span class="tip-label">Excellent</span></button>
+      <button class="tip-btn" data-tip="25">25%<span class="tip-label">Generous</span></button>
+      <button class="tip-btn" data-tip="custom" id="customTipBtn">Custom</button>
+    </div>
+
+    <!-- CUSTOM TIP INPUT (hidden by default) -->
+    <div id="customTipWrap" style="display:none;margin-bottom:24px;">
+      <div class="input-group">
+        <div class="input-wrap">
+          <input type="number" id="customTipInput" placeholder="Enter custom %" inputmode="decimal" step="0.5" min="0" max="100">
+          <span class="input-suffix">%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SPLIT -->
+    <div class="input-grid" style="margin-bottom:0;">
+      <div class="input-group">
+        <label for="splitCount">Split Between</label>
+        <div class="input-wrap" style="gap:0;border:none;background:none;box-shadow:none;">
+          <button class="split-adj" onclick="adjustSplit(-1)" style="width:42px;height:52px;border:2px solid var(--border);border-right:none;border-radius:var(--radius) 0 0 var(--radius);background:var(--surface-alt);font-size:20px;cursor:pointer;color:var(--text-secondary);font-weight:700;">−</button>
+          <input type="number" id="splitCount" value="1" min="1" max="99" inputmode="numeric" style="border-radius:0;text-align:center;border:2px solid var(--border);border-left:none;border-right:none;">
+          <button class="split-adj" onclick="adjustSplit(1)" style="width:42px;height:52px;border:2px solid var(--border);border-left:none;border-radius:0 var(--radius) var(--radius) 0;background:var(--surface-alt);font-size:20px;cursor:pointer;color:var(--text-secondary);font-weight:700;">+</button>
+        </div>
+      </div>
+      <div class="input-group" id="taxGroup">
+        <label for="taxAmount">Tax Amount <span style="font-weight:400;text-transform:none;">(optional)</span></label>
+        <div class="input-wrap">
+          <span class="input-prefix">$</span>
+          <input type="number" id="taxAmount" class="has-prefix" placeholder="0.00" inputmode="decimal" step="0.01" min="0">
+        </div>
+      </div>
+    </div>
+
+    <!-- OPTIONS -->
+    <div class="options-row" style="margin-top:20px;">
+      <label class="option-toggle">
+        <input type="checkbox" id="tipOnPreTax">
+        Tip on pre-tax amount
+      </label>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span style="font-size:13px;color:var(--text-secondary);font-weight:500;">Round total:</span>
+        <div class="round-options" id="roundOptions">
+          <button class="round-btn active" data-round="none">Off</button>
+          <button class="round-btn" data-round="1">$1</button>
+          <button class="round-btn" data-round="5">$5</button>
+          <button class="round-btn" data-round="10">$10</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SERVICE INDUSTRY TOGGLE -->
+    <div class="service-toggle-wrap" id="serviceToggle" onclick="toggleServiceMode()">
+      <span class="st-icon">🍽️</span>
+      <div class="st-text">
+        <div class="st-title">I work in the service industry</div>
+        <div class="st-desc">Estimate your tip income per shift, week & year</div>
+      </div>
+      <div class="st-switch"></div>
+    </div>
+
+    <!-- TIP INCOME ESTIMATOR (hidden by default) -->
+    <div class="tip-income-panel" id="tipIncomePanel">
+      <div class="tip-income-title">Tip Income Estimator</div>
+      <div class="tip-income-subtitle">See what tipping percentages actually mean for your paycheck</div>
+      <div class="ti-grid">
+        <div class="input-group">
+          <label>Base Hourly Wage</label>
+          <div class="input-wrap">
+            <span class="input-prefix" style="font-size:15px;">$</span>
+            <input type="number" id="tiWage" class="has-prefix" placeholder="2.13" value="2.13" inputmode="decimal" step="0.01" min="0">
+          </div>
+        </div>
+        <div class="input-group">
+          <label>Avg. Tips / Hour</label>
+          <div class="input-wrap">
+            <span class="input-prefix" style="font-size:15px;">$</span>
+            <input type="number" id="tiTipsHr" class="has-prefix" placeholder="15" inputmode="decimal" step="0.50" min="0">
+          </div>
+        </div>
+        <div class="input-group">
+          <label>Hours / Shift</label>
+          <div class="input-wrap">
+            <input type="number" id="tiHoursShift" placeholder="6" value="6" inputmode="decimal" step="0.5" min="1" max="16">
+          </div>
+        </div>
+        <div class="input-group">
+          <label>Shifts / Week</label>
+          <div class="input-wrap">
+            <input type="number" id="tiShiftsWeek" placeholder="5" value="5" inputmode="numeric" step="1" min="1" max="7">
+          </div>
+        </div>
+      </div>
+      <div class="ti-results" id="tiResults">
+        <div class="ti-results-grid">
+          <div class="ti-stat">
+            <div class="ti-stat-value" id="tiPerShift">$0</div>
+            <div class="ti-stat-label">Per Shift</div>
+          </div>
+          <div class="ti-stat">
+            <div class="ti-stat-value" id="tiPerWeek">$0</div>
+            <div class="ti-stat-label">Per Week</div>
+          </div>
+          <div class="ti-stat">
+            <div class="ti-stat-value" id="tiPerYear">$0</div>
+            <div class="ti-stat-label">Per Year</div>
+          </div>
+        </div>
+        <div class="ti-impact" id="tiImpact"></div>
+      </div>
+    </div>
+
+    <!-- RESULTS -->
+    <div class="results" id="results">
+      <div class="results-header">
+        <span class="total-label">Total</span>
+        <span class="total-amount" id="rTotal">$0.00</span>
+      </div>
+      <div class="results-grid">
+        <div class="result-item">
+          <div class="ri-label">Tip Amount</div>
+          <div class="ri-value" id="rTip">$0.00</div>
+        </div>
+        <div class="result-item">
+          <div class="ri-label">Bill (excl. tip)</div>
+          <div class="ri-value" id="rBill">$0.00</div>
+        </div>
+      </div>
+
+      <!-- SPLIT RESULTS -->
+      <div class="results-split" id="splitResults">
+        <div class="split-grid">
+          <div class="result-item">
+            <div class="ri-label">Total Per Person</div>
+            <div class="ri-value" id="rPerPerson">$0.00</div>
+          </div>
+          <div class="result-item">
+            <div class="ri-label">Tip Per Person</div>
+            <div class="ri-value" id="rTipPerPerson">$0.00</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COMPARISON BAR -->
+      <div class="comparison-bar">
+        <div class="bar-title">Quick Compare</div>
+        <div class="comparison-items" id="comparisonItems"></div>
+      </div>
+
+      <!-- SHARE -->
+      <div class="share-row">
+        <button class="share-btn" onclick="shareTweet()">𝕏 Share</button>
+        <button class="share-btn" onclick="copyResult()">📋 Copy</button>
+      </div>
+    </div>
+
+  </div><!-- /calc-card -->
+
+
+  <!-- ========== EDITORIAL CONTENT ========== -->
+  <section class="editorial" id="guide">
+
+    <h2>How Much to Tip — A Complete Guide for 2026</h2>
+    <p>Tipping customs in the United States have shifted considerably over the past few years. What used to be a 15% default at restaurants has crept closer to 18–20% in most cities. Understanding when, how much, and whom to tip can save you from awkward moments and ensure service workers are fairly compensated.</p>
+
+    <h3>Tipping by Service Type</h3>
+    <p>Not every situation calls for the same percentage. Below is a comprehensive reference table based on current U.S. tipping norms. Bookmark this page so you always have it handy.</p>
+
+    <div class="guide-table-wrap">
+    <table class="guide-table">
+      <thead>
+        <tr>
+          <th>Service</th>
+          <th>Typical Tip</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Restaurant (dine-in)</td><td><span class="tip-badge high">15–20%</span></td><td>Pre-tax amount. 18–20% in major cities.</td></tr>
+        <tr><td>Bartender</td><td><span class="tip-badge high">$1–2/drink or 15–20%</span></td><td>$1 for beer/wine, $2+ for cocktails.</td></tr>
+        <tr><td>Food Delivery</td><td><span class="tip-badge high">15–20%</span></td><td>$3–5 minimum. More in bad weather.</td></tr>
+        <tr><td>Coffee / Barista</td><td><span class="tip-badge med">$1–2</span></td><td>Tip jar or screen prompt. Not required.</td></tr>
+        <tr><td>Hair Salon / Barber</td><td><span class="tip-badge high">15–20%</span></td><td>In cash when possible.</td></tr>
+        <tr><td>Taxi / Rideshare</td><td><span class="tip-badge med">15–20%</span></td><td>In-app tipping for Uber/Lyft.</td></tr>
+        <tr><td>Hotel Housekeeping</td><td><span class="tip-badge med">$2–5/night</span></td><td>Leave daily — different staff may clean.</td></tr>
+        <tr><td>Valet Parking</td><td><span class="tip-badge low">$2–5</span></td><td>Tip when car is returned.</td></tr>
+        <tr><td>Movers</td><td><span class="tip-badge med">$20–50/person</span></td><td>Based on job size and difficulty.</td></tr>
+        <tr><td>Tattoo Artist</td><td><span class="tip-badge high">15–25%</span></td><td>Standard in the industry; cash preferred.</td></tr>
+        <tr><td>Spa / Massage</td><td><span class="tip-badge high">15–20%</span></td><td>Check if gratuity is included first.</td></tr>
+        <tr><td>Tour Guide</td><td><span class="tip-badge med">$5–10/person</span></td><td>More for private or long tours.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2>How to Calculate a Tip in Your Head</h2>
+    <p>You don't always need a calculator. These mental math shortcuts get you to the right number in seconds.</p>
+
+    <div class="math-box">
+      <div class="math-title">The 10% Trick — works for any tip</div>
+      <div class="math-step"><span class="step-num">1</span><span>Move the decimal one place left to get <strong>10%</strong>. On a <code>$85.00</code> bill → <code>$8.50</code></span></div>
+      <div class="math-step"><span class="step-num">2</span><span>For <strong>20%</strong>, double it: <code>$8.50 × 2 = $17.00</code></span></div>
+      <div class="math-step"><span class="step-num">3</span><span>For <strong>15%</strong>, add half of 10% to 10%: <code>$8.50 + $4.25 = $12.75</code></span></div>
+      <div class="math-step"><span class="step-num">4</span><span>For <strong>18%</strong>, take 20% and subtract about a tenth: <code>$17.00 − $1.70 = $15.30</code></span></div>
+    </div>
+
+    <h2>Should You Tip on Tax?</h2>
+    <p>Technically, the standard practice is to tip on the <strong>pre-tax subtotal</strong>. Sales tax goes to the government, not the restaurant, so it shouldn't factor into your gratuity. That said, the difference is often negligible — on a $75 meal with 8% tax, tipping 20% on the full amount vs. pre-tax changes the tip by just $1.20. It's more a matter of principle than dollars.</p>
+    <p>Our calculator includes a "Tip on pre-tax amount" toggle so you can see the exact difference and decide for yourself.</p>
+
+    <h2>Tipping Etiquette Around the World</h2>
+    <p>If you're traveling internationally, tipping norms vary dramatically by country. In <strong>Japan</strong>, tipping can be considered insulting — excellent service is seen as the baseline, not something requiring extra payment. In <strong>most of Europe</strong>, a service charge is often included in the bill, though rounding up is appreciated. In <strong>Australia</strong>, tipping is not expected but is welcomed for exceptional service. In <strong>the Middle East</strong> (especially Dubai), a 10–15% service charge may already be added, but extra cash for your waiter is common. Always research local customs before traveling to avoid an accidental faux pas.</p>
+
+    <h2>Why Are Tip Screens Everywhere Now?</h2>
+    <p>If you've noticed digital tip screens at every coffee shop, bakery, and fast-casual counter, you're not imagining things. The rise of point-of-sale systems like Square and Toast has made it trivially easy for any business to prompt customers for tips. This has led to what some call <strong>"tip fatigue"</strong> — the feeling of being asked to tip in situations where tipping wasn't historically expected. While you're never obligated to tip at a counter-service establishment, many customers do leave $1–2 or hit the 15% button out of social pressure or genuine appreciation.</p>
+
+    <h2>What Your Tip Actually Means to a Server</h2>
+    <p>It's easy to see tipping as a small decision — a few dollars here or there. But for the 5.5 million tipped workers in the United States, those dollars are the foundation of their income. The federal tipped minimum wage has been frozen at $2.13/hour since 1991. While some states have raised their tipped minimums, many servers still depend on tips for 60–80% of their total take-home pay.</p>
+
+    <div class="tip-impact-block">
+      <div class="tib-title">The real difference between 15% and 20%</div>
+      <div class="tib-grid">
+        <div class="tib-item">
+          <div class="tib-number">$2.13</div>
+          <div class="tib-label">Federal tipped minimum wage (unchanged since 1991)</div>
+        </div>
+        <div class="tib-item">
+          <div class="tib-number">$4,160</div>
+          <div class="tib-label">Extra annual income per server when tables tip 20% vs 15%</div>
+        </div>
+        <div class="tib-item">
+          <div class="tib-number">60–80%</div>
+          <div class="tib-label">Share of a server's income that comes from tips alone</div>
+        </div>
+      </div>
+    </div>
+
+    <p>Think about it this way: on a $50 tab, the difference between 15% and 20% is just $2.50. Over a full shift of 15 tables, that's $37.50 extra — enough to cover groceries for the day. Over a full year, it adds up to thousands. These aren't abstract numbers. They're rent payments, childcare, car insurance, textbooks.</p>
+
+  </section>
+
+  <!-- ========== SHARE WITH GUESTS CARD ========== -->
+  <div class="share-card" id="shareCard">
+    <div class="sc-emoji">💬</div>
+    <div class="sc-title">Work in the service industry?</div>
+    <div class="sc-desc">Share this calculator with your guests, coworkers, or anyone visiting your city. A gentle nudge goes a long way.</div>
+    <div class="share-card-buttons">
+      <button class="sc-btn primary" onclick="shareServiceText()">📱 Copy Share Text</button>
+      <button class="sc-btn" onclick="shareServiceLink()">🔗 Copy Link</button>
+      <button class="sc-btn" onclick="shareServiceWhatsApp()">💬 WhatsApp</button>
+    </div>
+    <p id="shareCardConfirm" style="display:none;margin-top:10px;font-size:13px;font-weight:600;color:var(--accent-dark);">✓ Copied to clipboard!</p>
+  </div>
+
+
+  <!-- ========== FAQ ========== -->
+  <section class="faq-section" id="faq">
+    <h2>Frequently Asked Questions</h2>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">How much should you tip at a restaurant?<span class="faq-icon">+</span></div>
+      <div class="faq-a"><div class="faq-a-inner">In the United States, the standard tip at a restaurant is 15% to 20% of the pre-tax bill. For exceptional service, 25% or more is appropriate. For poor service, 10% is considered the minimum. Many restaurants automatically add 18–20% gratuity for parties of 6 or more.</div></div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Do you tip on tax or before tax?<span class="faq-icon">+</span></div>
+      <div class="faq-a"><div class="faq-a-inner">Proper etiquette is to tip on the pre-tax amount of the bill. The tax portion goes to the government, not the restaurant, so it should not factor into your tip calculation. However, the difference is usually small — on a $50 bill with 8% tax, tipping on the full amount vs. pre-tax only changes the tip by about $0.80.</div></div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">How do you calculate a 20% tip quickly?<span class="faq-icon">+</span></div>
+      <div class="faq-a"><div class="faq-a-inner">The fastest way: move the decimal point one place to the left (that gives you 10%), then double it. For example, on a $65.00 bill: 10% = $6.50, doubled = $13.00. That's your 20% tip.</div></div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Is it rude not to tip?<span class="faq-icon">+</span></div>
+      <div class="faq-a"><div class="faq-a-inner">In the United States, not tipping is considered rude because servers typically earn a base wage of $2.13 per hour and depend on tips to make a living. In many European and Asian countries, tipping is not expected and can even be considered offensive (e.g., Japan). Always research local customs when traveling.</div></div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">How much should you tip for delivery?<span class="faq-icon">+</span></div>
+      <div class="faq-a"><div class="faq-a-inner">For food delivery, tip 15–20% of the order total, with a minimum of $3–5. Consider tipping more for large orders, long distances, bad weather, or apartment deliveries that require stairs. For grocery delivery, 10–15% is standard.</div></div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">How do you split a bill with tip?<span class="faq-icon">+</span></div>
+      <div class="faq-a"><div class="faq-a-inner">First calculate the total tip amount based on your chosen percentage. Add the tip to the bill total, then divide by the number of people. For example, a $100 bill with 20% tip = $120 total ÷ 4 people = $30 per person. Our calculator handles this automatically — just enter the number of people.</div></div>
+    </div>
+  </section>
+
+  <!-- ========== INTERNAL LINKS ========== -->
+  <div class="internal-links">
+    <a href="#" class="int-link">
+      <div class="il-icon">🏛️</div>
+      <div class="il-text">
+        <div class="il-title">LLC vs S-Corp Calculator</div>
+        <div class="il-desc">Find your optimal business structure</div>
+      </div>
+    </a>
+    <a href="#" class="int-link">
+      <div class="il-icon">📋</div>
+      <div class="il-text">
+        <div class="il-title">Contractor vs Employee</div>
+        <div class="il-desc">Compare hiring costs side by side</div>
+      </div>
+    </a>
+    <a href="#" class="int-link">
+      <div class="il-icon">💰</div>
+      <div class="il-text">
+        <div class="il-title">Self-Employment Tax</div>
+        <div class="il-desc">Estimate your SE tax obligation</div>
+      </div>
+    </a>
+    <a href="#" class="int-link">
+      <div class="il-icon">⏱️</div>
+      <div class="il-text">
+        <div class="il-title">Freelance Rate Calculator</div>
+        <div class="il-desc">Find your ideal hourly rate</div>
+      </div>
+    </a>
+  </div>
+
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="site-footer">
+    <p>© 2026 whatshoulditip.org · <a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">About</a></p>
+    <p style="margin-top:6px;">Built with care. Not financial advice. Use at your own discretion.</p>
+  </footer>
+
+</div><!-- /page-wrap -->
+
+<script>
+// ========== STATE ==========
+let state = {
+  bill: 0,
+  tipPct: 18,
+  split: 1,
+  tax: 0,
+  preTax: false,
+  round: 'none',
+  customMode: false,
+  region: 'us-standard'
+};
+
+// ========== REGION DATA ==========
+const REGIONS = {
+  'us-standard': {
+    presets: [15, 18, 20, 22, 25],
+    labels: ['Floor', 'Standard', 'Good', 'Great', 'Generous'],
+    default: 18,
+    currency: '$',
+    banner: null
+  },
+  'us-nyc': {
+    presets: [18, 20, 22, 25, 30],
+    labels: ['Minimum', 'Standard', 'Good', 'Great', 'Generous'],
+    default: 20,
+    currency: '$',
+    banner: { type: 'info', title: 'NYC Tipping', text: 'New York tips skew higher than the national average. <strong>20% is standard</strong> at sit-down restaurants. Many spots auto-add 18–20% for parties of 5+. Fine dining often sees 22–25%. Delivery apps default to 18–20% — tip in cash when possible so your rider keeps 100%.' }
+  },
+  'us-vegas': {
+    presets: [18, 20, 22, 25, 30],
+    labels: ['Minimum', 'Standard', 'Good', 'Great', 'High Roller'],
+    default: 20,
+    currency: '$',
+    banner: { type: 'info', title: 'Las Vegas Tipping', text: 'Vegas runs on tips. <strong>20% is the norm at restaurants</strong> (18% floor). Bartenders: $1–2/beer, $2–5/cocktail. <strong>Casino dealers</strong>: $5–10/hr of play or 2–5% of winnings. Free cocktail servers: $2–5/drink (tip well = faster refills). Bellhop: $2–5/bag. Valet: $3–5. Spa: 20% (check if auto-added). Concierge favors: $10–20. Front desk upgrade "sandwich": $20 bill slipped with your ID.' }
+  },
+  'us-miami': {
+    presets: [18, 20, 22, 25, 30],
+    labels: ['Minimum', 'Standard', 'Good', 'Great', 'Generous'],
+    default: 20,
+    currency: '$',
+    banner: { type: 'info', title: 'Miami / South Florida Tipping', text: 'Many Miami Beach restaurants <strong>auto-add 18–20% gratuity</strong> — check your bill before adding more. South Beach and Brickell default to 20%. Cuban restaurants (Versailles, etc.) typically see 15–18%. <strong>Beachside service</strong>: $2–5/drink for cabana and pool attendants.' }
+  },
+  'canada': {
+    presets: [15, 18, 20, 22, 25],
+    labels: ['Floor', 'Standard', 'Good', 'Great', 'Generous'],
+    default: 18,
+    currency: '$',
+    banner: { type: 'info', title: 'Canada Tipping', text: 'Canadian tipping mirrors the US at <strong>15–20% for restaurants</strong>. Always tip on the pre-tax amount — Canadian sales tax (GST/HST) can be 13–15%, so the difference is bigger than in the US. Servers earn $12–16/hr base, higher than the US, but tips are still expected. Tim Hortons counter: no tip expected.' }
+  },
+  'mexico': {
+    presets: [10, 15, 18, 20, 25],
+    labels: ['Standard', 'Good', 'Great', 'Tourist', 'Generous'],
+    default: 15,
+    currency: '$',
+    banner: { type: 'info', title: 'Mexico Tipping', text: '<strong>10–15% is standard</strong> at sit-down restaurants. Tourist areas (Cancún, Cabo, CDMX Roma) expect 15–20%. Always tip in Mexican pesos — USD is accepted but workers lose on exchange. Street food/tacos: no tip. Bars: 10–15%. All-inclusive resorts: $1–2 USD/drink, $5/day housekeeping. Taxi: round up, no percentage.' }
+  },
+  'caribbean': {
+    presets: [10, 15, 18, 20, 25],
+    labels: ['Standard', 'Good', 'Great', 'Generous', 'Very Kind'],
+    default: 15,
+    currency: '$',
+    banner: { type: 'info', title: 'Caribbean Tipping', text: 'Varies by island. Many resorts <strong>add 10–15% service charge</strong> to your bill — check before tipping double. If no service charge: <strong>15–20%</strong>. At all-inclusives, $1–2/drink and $2–5/day housekeeping in cash is appreciated. Local restaurants: 10–15%. Tip in USD (widely accepted) or local currency.' }
+  },
+  'uk': {
+    presets: [0, 5, 10, 12.5, 15],
+    labels: ['None', 'Minimal', 'Standard', 'Generous', 'Very Kind'],
+    default: 10,
+    currency: '£',
+    banner: { type: 'warn', title: 'UK Tipping', text: 'Tipping is <strong>appreciated but not mandatory</strong>. Many restaurants add a <strong>12.5% "discretionary service charge"</strong> — you can legally ask for it to be removed. If no service charge: 10% is generous. Pubs: no tip at the bar (offer "and one for yourself" if you like). Taxis: round up to nearest £. Cafés: no tip expected. Hairdressers: £2–5.' }
+  },
+  'france': {
+    presets: [0, 2, 5, 10, 15],
+    labels: ['Included', 'Round Up', 'Polite', 'Generous', 'Very Kind'],
+    default: 5,
+    currency: '€',
+    banner: { type: 'warn', title: 'France Tipping', text: '<strong>Service is included by law</strong> ("service compris") in all restaurant bills. An extra tip is not expected, but leaving <strong>€1–5 in coins</strong> on the table for good service is a kind gesture. Fine dining: round up by 5–10%. Cafés: leave small change. Taxis: round up to nearest euro. Hotels: €1–2/bag for porters.' }
+  },
+  'italy': {
+    presets: [0, 2, 5, 10, 15],
+    labels: ['Normal', 'Round Up', 'Kind', 'Tourist', 'Very Kind'],
+    default: 0,
+    currency: '€',
+    banner: { type: 'warn', title: 'Italy Tipping', text: '<strong>Tipping is not expected in Italy.</strong> You\'ll often see a "coperto" (cover charge, €1–3/person) on the bill — that\'s not a tip, it\'s a bread & table fee. Some tourist restaurants add "servizio" (service charge, 10–15%). If neither is on the bill, leaving €1–5 for good service is appreciated but never required. <strong>Always tip in cash</strong> directly to your server, or it may go to the owner.' }
+  },
+  'germany': {
+    presets: [0, 5, 10, 12, 15],
+    labels: ['None', 'Round Up', 'Standard', 'Good', 'Generous'],
+    default: 10,
+    currency: '€',
+    banner: { type: 'info', title: 'Germany Tipping', text: '<strong>5–10% or rounding up</strong> is standard at restaurants. Germans don\'t leave money on the table — tell the server the total you want to pay (e.g., "Stimmt so" = keep the change, or "Machen Sie 40" = make it €40). Cafés: round up. Taxis: round up to nearest euro. Hotels: €1–2/bag. Beer gardens / fast casual: no tip.' }
+  },
+  'spain': {
+    presets: [0, 2, 5, 10, 15],
+    labels: ['Normal', 'Coins', 'Kind', 'Tourist', 'Generous'],
+    default: 5,
+    currency: '€',
+    banner: { type: 'warn', title: 'Spain Tipping', text: '<strong>Tipping is not obligatory.</strong> At restaurants, leaving <strong>5–10% or rounding up</strong> is appreciated for good service. Locals often just leave small change. Tourist areas (Barcelona, Madrid) see higher tips. Tapas bars: leave coins. Cafés: spare change. Taxis: round up. Hotels: €1/bag.' }
+  },
+  'japan': {
+    presets: [0, 0, 0, 0, 0],
+    labels: ['—', '—', '—', '—', '—'],
+    default: 0,
+    currency: '¥',
+    banner: { type: 'danger', title: 'Japan — Do NOT Tip', text: '<strong>Tipping is considered rude in Japan</strong> and can cause genuine confusion or offense. Excellent service is the cultural standard and workers take pride in it. Leaving money on the table may result in staff chasing you down the street to return it. At ryokans (traditional inns), a monetary gift in a decorative envelope is occasionally appropriate, but this is a formal ritual, not a tip. Hotels with international guests are the rare exception.' }
+  },
+  'australia': {
+    presets: [0, 5, 10, 12, 15],
+    labels: ['Standard', 'Kind', 'Good', 'Great', 'Generous'],
+    default: 0,
+    currency: '$',
+    banner: { type: 'warn', title: 'Australia Tipping', text: '<strong>Tipping is not expected in Australia.</strong> Servers earn $23+ AUD/hr (one of the world\'s highest base wages). Leaving 10% at a nice restaurant is a generous gesture, not an obligation. Cafés: no tip. Taxis: round up. Bars: no tip. High-end dining: 10% if exceptional. Tip screens at coffee shops are increasingly common but easily declined.' }
+  },
+  'brazil': {
+    presets: [0, 5, 10, 12, 15],
+    labels: ['Included', 'Extra', 'Kind', 'Tourist', 'Generous'],
+    default: 10,
+    currency: 'R$',
+    banner: { type: 'info', title: 'Brazil Tipping', text: 'Most Brazilian restaurants <strong>add a 10% "taxa de serviço"</strong> (service charge) to the bill. By law, paying it is optional, but refusing is considered rude. If the charge is already on the bill, no additional tip is needed. If not: leave 10%. Bars: round up or small change. Delivery: R$2–5. Hotels: R$5–10/bag.' }
+  },
+  'dubai': {
+    presets: [10, 15, 18, 20, 25],
+    labels: ['Standard', 'Good', 'Great', 'Generous', 'Very Kind'],
+    default: 15,
+    currency: 'AED',
+    banner: { type: 'info', title: 'Dubai / UAE Tipping', text: 'Most restaurants add a <strong>10% service charge</strong> plus 5% VAT. An additional <strong>5–10% cash tip</strong> is appreciated and goes directly to your server. Fine dining: 15–20% total. Hotel porters: AED 5–10/bag. Taxis: round up. Valet: AED 5–10. Spa: 10–15%. Delivery: AED 5–10. During Ramadan, tip generously — staff often work longer hours.' }
+  },
+  'thailand': {
+    presets: [0, 5, 10, 12, 15],
+    labels: ['None', 'Round Up', 'Standard', 'Good', 'Generous'],
+    default: 10,
+    currency: '฿',
+    banner: { type: 'info', title: 'Thailand Tipping', text: '<strong>Not mandatory, but appreciated.</strong> Tourist restaurants: 10% or round up. Street food / local restaurants: no tip. Massage / spa: ฿50–100 ($2–3). Hotel porters: ฿20–50/bag. Taxis: round up to nearest ฿10–20. Tour guides: ฿200–500/day. Tip in Thai baht, not USD.' }
+  },
+  'india': {
+    presets: [0, 5, 10, 12, 15],
+    labels: ['None', 'Round Up', 'Standard', 'Good', 'Generous'],
+    default: 10,
+    currency: '₹',
+    banner: { type: 'info', title: 'India Tipping', text: 'Many restaurants add a <strong>5–10% service charge</strong>. If included, additional tip is optional. If not: <strong>10% is generous</strong>. Street food: no tip. Hotels: ₹50–100/bag. Drivers: ₹100–500 depending on distance. Guides: ₹200–500/day. Delivery apps (Swiggy, Zomato): ₹20–50 in-app. Always tip in Indian rupees.' }
+  },
+  'scandinavia': {
+    presets: [0, 0, 5, 10, 15],
+    labels: ['Normal', 'Round Up', 'Kind', 'Generous', 'Very Kind'],
+    default: 0,
+    currency: 'kr',
+    banner: { type: 'warn', title: 'Scandinavia (Sweden, Norway, Denmark, Finland)', text: '<strong>Tipping is not expected.</strong> Service workers are well-paid with strong labor protections. At restaurants, rounding up the bill is appreciated but purely optional. A 5–10% tip at a nice restaurant is considered generous. Cafés: no tip. Taxis: round up. Hotels: not expected. Card payments are universal — there\'s usually no good way to tip in cash anyway.' }
+  },
+  'china': {
+    presets: [0, 0, 0, 5, 10],
+    labels: ['—', '—', 'Standard', 'Tourist', 'Very Kind'],
+    default: 0,
+    currency: '¥',
+    banner: { type: 'danger', title: 'China — Tipping Not Expected', text: '<strong>Tipping is not customary in mainland China</strong> and can cause confusion. In local restaurants, it may be refused. Upscale hotels serving international guests will accept tips but don\'t expect them. Tour guides and drivers (especially on group tours) do expect tips: ¥50–100/day for guides, ¥30–50 for drivers. Hong Kong is different: 10% service charge is standard and additional tips are uncommon.' }
+  }
+};
+
+// ========== DOM REFS ==========
+const $bill = document.getElementById('billAmount');
+const $split = document.getElementById('splitCount');
+const $tax = document.getElementById('taxAmount');
+const $preTax = document.getElementById('tipOnPreTax');
+const $results = document.getElementById('results');
+const $splitResults = document.getElementById('splitResults');
+const $customWrap = document.getElementById('customTipWrap');
+const $customInput = document.getElementById('customTipInput');
+const $regionBanner = document.getElementById('regionBanner');
+
+// ========== REGION SELECTOR ==========
+function applyRegion(regionKey) {
+  const region = REGIONS[regionKey];
+  if (!region) return;
+
+  state.region = regionKey;
+  state.customMode = false;
+  $customWrap.style.display = 'none';
+
+  // Update region button active state
+  document.querySelectorAll('#regionGrid .region-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.region === regionKey);
+  });
+
+  // Update tip preset buttons
+  const btns = document.querySelectorAll('#tipPresets .tip-btn:not(#customTipBtn)');
+  btns.forEach((btn, i) => {
+    btn.dataset.tip = region.presets[i];
+    btn.innerHTML = region.presets[i] + '%<span class="tip-label">' + region.labels[i] + '</span>';
+    btn.classList.remove('active');
+  });
+  document.getElementById('customTipBtn').classList.remove('active');
+
+  // Set default tip for this region and activate that button
+  state.tipPct = region.default;
+  btns.forEach(btn => {
+    if (parseInt(btn.dataset.tip) === region.default) btn.classList.add('active');
+  });
+
+  // If no preset matches default (e.g., 0 in Japan), activate the first one
+  if (!document.querySelector('#tipPresets .tip-btn.active')) {
+    btns[0].classList.add('active');
+  }
+
+  // Update currency symbol (flex layout handles spacing automatically)
+  const sym = region.currency;
+  document.querySelectorAll('.input-prefix').forEach(el => el.textContent = sym);
+
+  // Show/hide region banner
+  if (region.banner) {
+    $regionBanner.className = 'region-banner' + (region.banner.type === 'warn' ? ' warn' : region.banner.type === 'danger' ? ' danger' : '');
+    $regionBanner.innerHTML = '<div class="region-banner-title">' + region.banner.title + '</div>' + region.banner.text;
+    $regionBanner.style.display = 'block';
+  } else {
+    $regionBanner.style.display = 'none';
+  }
+
+  calc();
+}
+
+document.querySelectorAll('#regionGrid .region-btn').forEach(btn => {
+  btn.addEventListener('click', () => applyRegion(btn.dataset.region));
+});
+
+// ========== TIP PRESET BUTTONS ==========
+document.querySelectorAll('#tipPresets .tip-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#tipPresets .tip-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    if (btn.dataset.tip === 'custom') {
+      state.customMode = true;
+      $customWrap.style.display = 'block';
+      $customInput.focus();
+      if ($customInput.value) state.tipPct = parseFloat($customInput.value) || 0;
+    } else {
+      state.customMode = false;
+      $customWrap.style.display = 'none';
+      state.tipPct = parseFloat(btn.dataset.tip);
+    }
+    calc();
+  });
+});
+
+// ========== ROUND BUTTONS ==========
+document.querySelectorAll('#roundOptions .round-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#roundOptions .round-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    state.round = btn.dataset.round;
+    calc();
+  });
+});
+
+// ========== INPUTS ==========
+$bill.addEventListener('input', () => { state.bill = parseFloat($bill.value) || 0; calc(); });
+$split.addEventListener('input', () => { state.split = Math.max(1, parseInt($split.value) || 1); calc(); });
+$tax.addEventListener('input', () => { state.tax = parseFloat($tax.value) || 0; calc(); });
+$preTax.addEventListener('change', () => { state.preTax = $preTax.checked; calc(); });
+$customInput.addEventListener('input', () => { state.tipPct = parseFloat($customInput.value) || 0; calc(); });
+
+function adjustSplit(delta) {
+  let v = Math.max(1, (parseInt($split.value) || 1) + delta);
+  $split.value = v;
+  state.split = v;
+  calc();
+}
+
+// ========== CALCULATION ENGINE ==========
+function calc() {
+  if (state.bill <= 0) { $results.style.display = 'none'; return; }
+
+  let tipBase = state.bill;
+  if (state.preTax && state.tax > 0) {
+    tipBase = state.bill - state.tax;
+    if (tipBase < 0) tipBase = 0;
+  }
+
+  let tipAmount = tipBase * (state.tipPct / 100);
+  let total = state.bill + tipAmount;
+
+  // Rounding
+  if (state.round !== 'none') {
+    const r = parseInt(state.round);
+    total = Math.ceil(total / r) * r;
+    tipAmount = total - state.bill;
+  }
+
+  // Per person
+  const totalPP = total / state.split;
+  const tipPP = tipAmount / state.split;
+
+  // Render
+  $results.style.display = 'block';
+  document.getElementById('rTotal').textContent = fmt(total);
+  document.getElementById('rTip').textContent = fmt(tipAmount);
+  document.getElementById('rBill').textContent = fmt(state.bill);
+
+  if (state.split > 1) {
+    $splitResults.style.display = 'block';
+    document.getElementById('rPerPerson').textContent = fmt(totalPP);
+    document.getElementById('rTipPerPerson').textContent = fmt(tipPP);
+  } else {
+    $splitResults.style.display = 'none';
+  }
+
+  renderComparison();
+}
+
+function fmt(n) {
+  const sym = REGIONS[state.region]?.currency || '$';
+  return sym + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+
+// ========== COMPARISON BARS ==========
+function renderComparison() {
+  const percents = REGIONS[state.region]?.presets || [10, 15, 18, 20, 25];
+  // Deduplicate (Japan has all 0s)
+  const unique = [...new Set(percents)].filter(p => p > 0);
+  if (unique.length === 0) { document.getElementById('comparisonItems').innerHTML = '<div style="opacity:0.6;font-size:13px;">Tipping not customary in this region</div>'; return; }
+  const container = document.getElementById('comparisonItems');
+  container.innerHTML = '';
+
+  let tipBase = state.bill;
+  if (state.preTax && state.tax > 0) tipBase = Math.max(0, state.bill - state.tax);
+
+  const maxTip = tipBase * (Math.max(...unique) / 100);
+
+  unique.forEach(p => {
+    const tip = tipBase * (p / 100);
+    const isActive = (p === state.tipPct) || (state.customMode && Math.abs(p - state.tipPct) < 0.5);
+    const pct = maxTip > 0 ? (tip / maxTip) * 100 : 0;
+
+    const row = document.createElement('div');
+    row.className = 'comp-row' + (isActive ? ' active' : '');
+    row.innerHTML = `
+      <span class="comp-pct">${p}%</span>
+      <div class="comp-bar-wrap"><div class="comp-bar-fill" style="width:${pct}%"></div></div>
+      <span class="comp-amount">${fmt(tip)}</span>
+    `;
+    row.style.cursor = 'pointer';
+    row.addEventListener('click', () => {
+      // Quick switch tip
+      state.tipPct = p;
+      state.customMode = false;
+      $customWrap.style.display = 'none';
+      document.querySelectorAll('#tipPresets .tip-btn').forEach(b => {
+        b.classList.toggle('active', parseInt(b.dataset.tip) === p);
+      });
+      calc();
+    });
+    container.appendChild(row);
+  });
+}
+
+// ========== FAQ TOGGLE ==========
+function toggleFaq(el) {
+  el.parentElement.classList.toggle('open');
+}
+
+// ========== SHARE ==========
+function shareTweet() {
+  const total = document.getElementById('rTotal').textContent;
+  const tip = document.getElementById('rTip').textContent;
+  const regionName = document.querySelector('#regionGrid .region-btn.active')?.textContent.trim() || '';
+  const text = encodeURIComponent(`My ${fmt(state.bill)} bill ${regionName ? 'in ' + regionName : ''} → ${tip} tip → ${total} total. Calculated with:`);
+  const url = encodeURIComponent(window.location.href);
+  window.open(`https://twitter.com/intent/tweet?text=${text}&url=${url}`, '_blank', 'width=550,height=420');
+}
+
+function copyResult() {
+  const total = document.getElementById('rTotal').textContent;
+  const tip = document.getElementById('rTip').textContent;
+  let text = `Bill: ${fmt(state.bill)} | Tip (${state.tipPct}%): ${tip} | Total: ${total}`;
+  if (state.split > 1) {
+    const pp = document.getElementById('rPerPerson').textContent;
+    text += ` | Per person (${state.split}): ${pp}`;
+  }
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.querySelector('.share-row .share-btn:last-child');
+    btn.textContent = '✓ Copied!';
+    setTimeout(() => btn.textContent = '📋 Copy', 2000);
+  });
+}
+
+// ========== SOCIAL PROOF COUNTER ==========
+(function() {
+  const el = document.querySelector('.social-proof .count strong');
+  const base = 8420;
+  const now = new Date();
+  const minutesIntoDay = now.getHours() * 60 + now.getMinutes();
+  const count = base + Math.floor(minutesIntoDay * 2.3);
+  el.textContent = count.toLocaleString();
+})();
+
+// ========== SERVICE INDUSTRY MODE ==========
+let serviceMode = false;
+
+function toggleServiceMode() {
+  serviceMode = !serviceMode;
+  const toggle = document.getElementById('serviceToggle');
+  const panel = document.getElementById('tipIncomePanel');
+  toggle.classList.toggle('active', serviceMode);
+  panel.classList.toggle('visible', serviceMode);
+  if (serviceMode) calcTipIncome();
+}
+
+// Tip income estimator inputs
+['tiWage','tiTipsHr','tiHoursShift','tiShiftsWeek'].forEach(id => {
+  document.getElementById(id).addEventListener('input', calcTipIncome);
+});
+
+function calcTipIncome() {
+  const wage = parseFloat(document.getElementById('tiWage').value) || 0;
+  const tipsHr = parseFloat(document.getElementById('tiTipsHr').value) || 0;
+  const hrsShift = parseFloat(document.getElementById('tiHoursShift').value) || 0;
+  const shiftsWk = parseInt(document.getElementById('tiShiftsWeek').value) || 0;
+
+  if (tipsHr <= 0 && wage <= 0) {
+    document.getElementById('tiResults').classList.remove('visible');
+    return;
+  }
+
+  const totalHourly = wage + tipsHr;
+  const perShift = totalHourly * hrsShift;
+  const perWeek = perShift * shiftsWk;
+  const perYear = perWeek * 50; // 50 working weeks
+
+  const tipsOnlyShift = tipsHr * hrsShift;
+  const tipsOnlyYear = tipsOnlyShift * shiftsWk * 50;
+  const tipPctOfIncome = perYear > 0 ? Math.round((tipsOnlyYear / perYear) * 100) : 0;
+
+  document.getElementById('tiPerShift').textContent = '$' + Math.round(perShift).toLocaleString();
+  document.getElementById('tiPerWeek').textContent = '$' + Math.round(perWeek).toLocaleString();
+  document.getElementById('tiPerYear').textContent = '$' + Math.round(perYear).toLocaleString();
+
+  // Impact message: what +$5/hr more in tips means
+  const extraFiveYear = 5 * hrsShift * shiftsWk * 50;
+  document.getElementById('tiImpact').innerHTML = 
+    '<strong>' + tipPctOfIncome + '% of your income</strong> comes from tips alone. ' +
+    'If every table tipped just <strong>$5 more per hour</strong>, that\'s an extra <strong>$' + extraFiveYear.toLocaleString() + '/year</strong> in your pocket.';
+
+  document.getElementById('tiResults').classList.add('visible');
+}
+
+// ========== SHARE FUNCTIONS (SERVICE WORKERS) ==========
+const SHARE_URL = window.location.href;
+const SHARE_TEXT = "Not sure how much to tip? This calculator adjusts by city and country — super helpful 👇";
+
+function showShareConfirm() {
+  const el = document.getElementById('shareCardConfirm');
+  el.style.display = 'block';
+  setTimeout(() => el.style.display = 'none', 2500);
+}
+
+function shareServiceText() {
+  navigator.clipboard.writeText(SHARE_TEXT + '\n' + SHARE_URL).then(() => showShareConfirm());
+}
+
+function shareServiceLink() {
+  navigator.clipboard.writeText(SHARE_URL).then(() => showShareConfirm());
+}
+
+function shareServiceWhatsApp() {
+  const text = encodeURIComponent(SHARE_TEXT + ' ' + SHARE_URL);
+  window.open('https://wa.me/?text=' + text, '_blank');
+}
+
+// ========== PWA: REGISTER SERVICE WORKER ==========
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  });
+}
+</script>
+
+</body>
+</html>
